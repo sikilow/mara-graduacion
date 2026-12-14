@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fefcf0">
+<title>Graduación de Mara Renteria</title>
+<meta property="og:title" content="Te invito a mi Graduación · Mara Renteria">
+<meta property="og:description" content="Sábado 19 de Diciembre · Salón Kadi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<main>
+  <svg class="tarjeta" viewBox="0 0 1080 1512" role="img" aria-labelledby="titulo descripcion">
+    <title id="titulo">Te invito a mi Graduación - Mara Renteria, Arquitectura Party</title>
+    <desc id="descripcion">Sábado 19 de Diciembre, Salón Kadi. Recepción 7:30 pm, Protocolo 8:00 pm, Cena 9:00 pm, Fin del Evento 1:00 pm. Por favor confirma asistencia.</desc>
+
+    <image href="img/liston-arriba.webp" x="390" y="30"  width="640" height="650"/>
+    <image href="img/birrete.webp"       x="365" y="125" width="297" height="210"/>
+    <image href="img/graduada.webp"      x="0"   y="200" width="272" height="392"/>
+    <image href="img/diploma.webp"       x="808" y="805" width="177" height="112"/>
+    <image href="img/liston-abajo.webp"  x="15"  y="830" width="655" height="650"/>
+    <image href="img/bebe.webp"          x="686" y="975" width="394" height="490"/>
+
+    <text x="541" y="391" textLength="322">Te invito a mi</text>
+    <text x="527" y="438" textLength="270">Graduación</text>
+    <text class="script"  x="531" y="566" textLength="648">Mara Renteria</text>
+    <text class="carrera" x="521" y="720" textLength="776" lengthAdjust="spacingAndGlyphs">ARQUITECTURA</text>
+    <text class="script"  x="497" y="834" textLength="248">Party</text>
+    <text x="488" y="943"  textLength="495">Sábado 19 de Diciembre</text>
+    <text x="490" y="1012" textLength="220">Salón Kadi</text>
+
+    <g>
+      <text class="fin" x="522" y="1096">Recepción</text>
+      <text class="fin" x="522" y="1143">Protocolo</text>
+      <text class="fin" x="522" y="1190">Cena</text>
+      <text class="fin" x="522" y="1237">Fin del Evento</text>
+      <rect x="542" y="1066" width="4" height="171" fill="#603b07"/>
+      <text class="ini" x="568" y="1096">7:30pm</text>
+      <text class="ini" x="568" y="1143">8:00pm</text>
+      <text class="ini" x="568" y="1190">9:00pm</text>
+      <text class="ini" x="568" y="1237">1:00pm</text>
+    </g>
+
+    <text class="nota" x="495" y="1315">Por favor</text>
+    <text class="nota" x="503" y="1353" textLength="316">Confirma Asistencia</text>
+  </svg>
+
+  <section aria-labelledby="falta">
+    <h2 id="falta">Faltan</h2>
+    <div class="contador" id="contador" role="timer">
+      <div><b id="dias">0</b><span>Días</span></div>
+      <div><b id="horas">00</b><span>Horas</span></div>
+      <div><b id="minutos">00</b><span>Minutos</span></div>
+      <div><b id="segundos">00</b><span>Segundos</span></div>
+    </div>
+
+    <a class="boton" id="confirmar" href="#" target="_blank" rel="noopener">Confirmar asistencia</a>
+  </section>
+
+  <section class="ubicacion" aria-labelledby="donde">
+    <h2 id="donde">Ubicación</h2>
+    <p>Salón Kadi</p>
+    <iframe class="mapa" title="Mapa de Salón Kadi" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3711.7304880995953!2d-104.92501572386232!3d21.518274070783896!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8427366462cf542f%3A0xb8d2dcd61edf6106!2sSal%C3%B3n%20Kadi!5e0!3m2!1ses!2smx!4v1797238001506!5m2!1ses!2smx" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <a class="boton" href="https://www.google.com/maps?cid=13317949860287045894" target="_blank" rel="noopener">Cómo llegar</a>
+  </section>
+</main>
+
+<script>
+  // WhatsApp para confirmar asistencia (+52 311 143 5188)
+  const WHATSAPP_NUMERO = "523111435188";
+  const WHATSAPP_MENSAJE = "¡Hola! Confirmo mi asistencia a la graduación de Mara Renteria el sábado 19 de diciembre en Salón Kadi.";
+
+  // Fecha y hora del evento (los meses empiezan en 0: 11 = diciembre)
+  const EVENTO = new Date(2026, 11, 19, 19, 30, 0);
+
+
+  const $ = id => document.getElementById(id);
+  $("confirmar").href = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(WHATSAPP_MENSAJE)}`;
+  const dos = n => String(n).padStart(2, "0");
+
+  function actualizar() {
+    const resta = Math.max(0, EVENTO - Date.now());
+    const s = Math.floor(resta / 1000);
+    $("dias").textContent = Math.floor(s / 86400);
+    $("horas").textContent = dos(Math.floor(s / 3600) % 24);
+    $("minutos").textContent = dos(Math.floor(s / 60) % 60);
+    $("segundos").textContent = dos(s % 60);
+    if (resta === 0) {
+      $("falta").textContent = "¡Llegó el gran día!";
+      $("contador").hidden = true;
+      clearInterval(reloj);
+    }
+  }
+  const reloj = setInterval(actualizar, 1000);
+  actualizar();
+</script>
+</body>
+</html>
